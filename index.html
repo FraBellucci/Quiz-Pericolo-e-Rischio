@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pericolo o Rischio? Classificalo!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .game-container {
+            max-width: 700px;
+            width: 100%;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .header h1 {
+            font-size: 2em;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        .score-board {
+            background: rgba(255,255,255,0.95);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-around;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .score-item {
+            text-align: center;
+        }
+        
+        .score-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .score-value {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            min-height: 250px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .question-number {
+            font-size: 0.9em;
+            color: #999;
+            margin-bottom: 15px;
+        }
+        
+        .question-text {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            text-align: center;
+            font-weight: 500;
+        }
+        
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 18px;
+            font-size: 1.2em;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .btn-pericolo {
+            background: #f97316;
+            color: white;
+        }
+        
+        .btn-pericolo:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(249, 115, 22, 0.4);
+        }
+        
+        .btn-rischio {
+            background: #3b82f6;
+            color: white;
+        }
+        
+        .btn-rischio:hover {
+            background: #2563eb;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+        }
+        
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .feedback {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .feedback.correct {
+            border: 3px solid #22c55e;
+        }
+        
+        .feedback.wrong {
+            border: 3px solid #ef4444;
+        }
+        
+        .feedback-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .feedback-title.correct {
+            color: #22c55e;
+        }
+        
+        .feedback-title.wrong {
+            color: #ef4444;
+        }
+        
+        .feedback-text {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .btn-next {
+            background: #667eea;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .btn-next:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .final-results {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .final-score {
+            font-size: 3em;
+            font-weight: bold;
+            color: #667eea;
+            margin: 20px 0;
+        }
+        
+        .performance {
+            font-size: 1.3em;
+            color: #333;
+            margin: 20px 0;
+        }
+        
+        .btn-restart {
+            background: #22c55e;
+            color: white;
+            padding: 18px 50px;
+            font-size: 1.2em;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 20px;
+            transition: all 0.3s;
+        }
+        
+        .btn-restart:hover {
+            background: #16a34a;
+            transform: translateY(-2px);
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .progress-bar {
+            background: rgba(255,255,255,0.3);
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: white;
+            height: 100%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <div class="header">
+            <h1>Pericolo o Rischio?</h1>
+            <p>Classifica correttamente le affermazioni</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progress"></div>
+        </div>
+
+        <div class="score-board">
+            <div class="score-item">
+                <div class="score-label">Domanda</div>
+                <div class="score-value" id="current-question">1</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Corrette</div>
+                <div class="score-value" id="correct-score">0</div>
+            </div>
+            <div class="score-item">
+                <div class="score-label">Sbagliate</div>
+                <div class="score-value" id="wrong-score">0</div>
+            </div>
+        </div>
+
+        <div id="question-container" class="question-card">
+            <div>
+                <div class="question-number">Domanda <span id="q-num">1</span> di 12</div>
+                <div class="question-text" id="question-text"></div>
+            </div>
+            <div class="buttons">
+                <button class="btn btn-pericolo" id="btn-pericolo">Pericolo</button>
+                <button class="btn btn-rischio" id="btn-rischio">Rischio</button>
+            </div>
+        </div>
+
+        <div id="feedback-container" class="feedback hidden">
+            <div class="feedback-title" id="feedback-title"></div>
+            <div class="feedback-text" id="feedback-text"></div>
+            <button class="btn-next" id="btn-next">Prossima Domanda</button>
+        </div>
+
+        <div id="results-container" class="final-results hidden">
+            <h2>Risultati Finali</h2>
+            <div class="final-score" id="final-score"></div>
+            <div class="performance" id="performance-text"></div>
+            <button class="btn-restart" id="btn-restart">Ricomincia il Gioco</button>
+        </div>
+    </div>
+
+    <script>
+        var questions = [
+            {
+                text: "Il compressore produce 95 decibel di rumore",
+                answer: "pericolo",
+                explanation: "PERICOLO: E' una proprieta intrinseca della macchina. Il rumore esiste indipendentemente da chi e esposto."
+            },
+            {
+                text: "L'operatore lavora 8 ore al giorno vicino al compressore",
+                answer: "rischio",
+                explanation: "RISCHIO: Dipende dall'esposizione (8 ore/giorno). Stesso compressore, ma esposizione prolungata = rischio alto."
+            },
+            {
+                text: "L'acido cloridrico e corrosivo per la pelle",
+                answer: "pericolo",
+                explanation: "PERICOLO: E' una caratteristica chimica intrinseca della sostanza. La corrosivita esiste sempre."
+            },
+            {
+                text: "Il magazziniere sale sulla scala 20 volte al giorno",
+                answer: "rischio",
+                explanation: "RISCHIO: La frequenza di utilizzo (20 volte/giorno) determina la probabilita di caduta. Maggiore frequenza = maggiore rischio."
+            },
+            {
+                text: "La scala e alta 3 metri",
+                answer: "pericolo",
+                explanation: "PERICOLO: L'altezza e una caratteristica oggettiva della scala. Esiste indipendentemente dall'uso."
+            },
+            {
+                text: "Il verniciatore usa solventi 4 ore al giorno senza aspirazione",
+                answer: "rischio",
+                explanation: "RISCHIO: Dipende dall'esposizione (4h/giorno) e dalle misure di protezione (senza aspirazione). Stesso solvente, esposizione diversa = rischio diverso."
+            },
+            {
+                text: "Il flessibile ha lame rotanti a 10.000 giri/minuto",
+                answer: "pericolo",
+                explanation: "PERICOLO: E' una caratteristica tecnica dell'utensile. La velocita di rotazione esiste sempre quando in funzione."
+            },
+            {
+                text: "Un impiegato passa davanti al compressore 5 minuti a settimana",
+                answer: "rischio",
+                explanation: "RISCHIO: Stesso pericolo (rumore compressore), ma esposizione minima (5 min/settimana) = rischio molto basso."
+            },
+            {
+                text: "La vernice contiene isocianati al 15 percento",
+                answer: "pericolo",
+                explanation: "PERICOLO: E' la composizione chimica del prodotto. Gli isocianati ci sono sempre, indipendentemente dall'uso."
+            },
+            {
+                text: "Un operatore lavora in quota a 5 metri senza imbracatura",
+                answer: "rischio",
+                explanation: "RISCHIO: L'altezza (5m) e il pericolo, ma il rischio dipende dalle misure di protezione (senza imbracatura = rischio altissimo)."
+            },
+            {
+                text: "Il carrello elevatore puo sollevare fino a 2 tonnellate",
+                answer: "pericolo",
+                explanation: "PERICOLO: E' la capacita tecnica del mezzo. La portata massima e una caratteristica oggettiva."
+            },
+            {
+                text: "Il carrellista manovra in un corridoio stretto 10 volte all'ora",
+                answer: "rischio",
+                explanation: "RISCHIO: La frequenza di manovra (10 volte/ora) in uno spazio ristretto aumenta la probabilita di incidenti. Stesso carrello, condizioni diverse = rischio diverso."
+            }
+        ];
+
+        var currentQuestion = 0;
+        var correctAnswers = 0;
+        var wrongAnswers = 0;
+
+        function shuffleArray(array) {
+            for (var i = array.length - 1; i > 0; i--) {
+                var j = Math.floor(Math.random() * (i + 1));
+                var temp = array[i];
+                array[i] = array[j];
+                array[j] = temp;
+            }
+            return array;
+        }
+
+        questions = shuffleArray(questions);
+
+        function loadQuestion() {
+            var q = questions[currentQuestion];
+            document.getElementById('question-text').textContent = q.text;
+            document.getElementById('q-num').textContent = currentQuestion + 1;
+            document.getElementById('current-question').textContent = currentQuestion + 1;
+            
+            var progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progress').style.width = progress + '%';
+        }
+
+        function checkAnswer(userAnswer) {
+            var q = questions[currentQuestion];
+            var isCorrect = userAnswer === q.answer;
+            
+            document.getElementById('btn-pericolo').disabled = true;
+            document.getElementById('btn-rischio').disabled = true;
+            
+            var feedbackContainer = document.getElementById('feedback-container');
+            var feedbackTitle = document.getElementById('feedback-title');
+            var feedbackText = document.getElementById('feedback-text');
+            
+            if (isCorrect) {
+                correctAnswers++;
+                document.getElementById('correct-score').textContent = correctAnswers;
+                feedbackContainer.className = 'feedback correct';
+                feedbackTitle.className = 'feedback-title correct';
+                feedbackTitle.textContent = 'CORRETTO!';
+            } else {
+                wrongAnswers++;
+                document.getElementById('wrong-score').textContent = wrongAnswers;
+                feedbackContainer.className = 'feedback wrong';
+                feedbackTitle.className = 'feedback-title wrong';
+                feedbackTitle.textContent = 'SBAGLIATO!';
+            }
+            
+            feedbackText.textContent = q.explanation;
+            feedbackContainer.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestion++;
+            
+            if (currentQuestion >= questions.length) {
+                showResults();
+                return;
+            }
+            
+            document.getElementById('btn-pericolo').disabled = false;
+            document.getElementById('btn-rischio').disabled = false;
+            document.getElementById('feedback-container').classList.add('hidden');
+            
+            loadQuestion();
+        }
+
+        function showResults() {
+            document.getElementById('question-container').classList.add('hidden');
+            document.getElementById('feedback-container').classList.add('hidden');
+            
+            var percentage = Math.round((correctAnswers / questions.length) * 100);
+            document.getElementById('final-score').textContent = correctAnswers + ' / ' + questions.length;
+            
+            var performanceText = '';
+            if (percentage >= 90) {
+                performanceText = 'ECCELLENTE! Hai compreso perfettamente la differenza tra pericolo e rischio!';
+            } else if (percentage >= 70) {
+                performanceText = 'MOLTO BENE! Hai una buona comprensione dei concetti base.';
+            } else if (percentage >= 50) {
+                performanceText = 'SUFFICIENTE. Rivedi i concetti di pericolo e rischio per migliorare.';
+            } else {
+                performanceText = 'DA MIGLIORARE. Ti consigliamo di rivedere la teoria prima di riprovare.';
+            }
+            
+            document.getElementById('performance-text').textContent = performanceText + ' (' + percentage + '%)';
+            document.getElementById('results-container').classList.remove('hidden');
+        }
+
+        function restartGame() {
+            currentQuestion = 0;
+            correctAnswers = 0;
+            wrongAnswers = 0;
+            
+            questions = shuffleArray(questions);
+            
+            document.getElementById('correct-score').textContent = '0';
+            document.getElementById('wrong-score').textContent = '0';
+            document.getElementById('question-container').classList.remove('hidden');
+            document.getElementById('results-container').classList.add('hidden');
+            document.getElementById('btn-pericolo').disabled = false;
+            document.getElementById('btn-rischio').disabled = false;
+            
+            loadQuestion();
+        }
+
+        document.getElementById('btn-pericolo').addEventListener('click', function() {
+            checkAnswer('pericolo');
+        });
+
+        document.getElementById('btn-rischio').addEventListener('click', function() {
+            checkAnswer('rischio');
+        });
+
+        document.getElementById('btn-next').addEventListener('click', nextQuestion);
+        document.getElementById('btn-restart').addEventListener('click', restartGame);
+
+        loadQuestion();
+    </script>
+</body>
+</html>
